@@ -4,13 +4,13 @@ import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 
-object SessionHolder {
-    var context: Context? = null
-}
-
 class Test_M1 : AppCompatActivity() {
+    companion object {
+        var heldContext: Context? = null
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        SessionHolder.context = this
+        heldContext = this
     }
 }

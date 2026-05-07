@@ -4,13 +4,13 @@ import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 
-object AppRefs {
-    var appContext: Context? = null
-}
-
 class Test_C3 : AppCompatActivity() {
+    companion object {
+        var appContext: Context? = null
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        AppRefs.appContext = applicationContext
+        appContext = applicationContext
     }
 }

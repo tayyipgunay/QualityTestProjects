@@ -10,11 +10,11 @@ class Test_E2 : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        handler.post(object : Runnable {
-            override fun run() {
-                contentResolver.query(android.provider.CallLog.Calls.CONTENT_URI, null, null, null, null)
-                handler.postDelayed(this, 500)
-            }
-        })
+        var scheduleQuery: Runnable? = null
+        scheduleQuery = Runnable {
+            contentResolver.query(android.provider.CallLog.Calls.CONTENT_URI, null, null, null, null)
+            handler.postDelayed(scheduleQuery!!, 500)
+        }
+        handler.post(scheduleQuery)
     }
 }

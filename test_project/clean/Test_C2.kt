@@ -13,9 +13,4 @@ class Test_C2 : Fragment() {
         root = View(requireContext())
         return root!!
     }
-
-    override fun onDestroyView() {
-        root = null
-        super.onDestroyView()
-    }
 }

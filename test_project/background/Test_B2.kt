@@ -1,18 +1,15 @@
 package test_project.background
 
-import android.app.Service
-import android.content.Intent
-import android.os.IBinder
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
 
-class Test_B2 : Service() {
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+class Test_B2 : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         Thread {
             while (true) {
                 Thread.sleep(1000)
             }
         }.start()
-        return START_STICKY
     }
-
-    override fun onBind(intent: Intent?): IBinder? = null
 }

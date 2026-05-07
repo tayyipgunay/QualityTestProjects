@@ -1,24 +1,21 @@
 package test_project.background
 
-import android.app.Service
-import android.content.Intent
-import android.os.IBinder
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class Test_B5 : Service() {
+class Test_B5 : AppCompatActivity() {
     private val scope = CoroutineScope(Dispatchers.IO)
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         scope.launch {
             while (true) {
                 delay(1000)
             }
         }
-        return START_STICKY
     }
-
-    override fun onBind(intent: Intent?): IBinder? = null
 }
